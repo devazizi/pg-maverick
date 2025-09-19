@@ -21,13 +21,13 @@ WORKDIR /
 
 RUN apk add --no-cache postgresql postgresql-client postgresql-contrib
 
-USER pgmaveric
-
 COPY --from=builder /app/pgmaveric /usr/bin/pgmaveric
 
-RUN chmod +x /usr/bin/pgmaveric
+RUN addgroup -S pgmaveric && adduser -S pgmaveric -G pgmaveric && chmod +x /usr/bin/pgmaveric
 
 EXPOSE 5432
+
+USER pgmaveric
 
 ENTRYPOINT ["/usr/bin/pgmaveric"]
 
